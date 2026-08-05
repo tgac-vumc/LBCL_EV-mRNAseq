@@ -1,0 +1,8 @@
+name: combine_counts
+channels:
+  - conda-forge
+dependencies:
+  - r-base
+  - r-optparse
+  - r-dplyr
+  - r-stringr
