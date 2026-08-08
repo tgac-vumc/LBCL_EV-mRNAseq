@@ -33,9 +33,6 @@ input_dir = (parse_args(OptionParser(option_list = option_list)))$input
 renaming_file = (parse_args(OptionParser(option_list = option_list)))$rename
 output_file = (parse_args(OptionParser(option_list = option_list)))$output
 
-# input_dir = 'featureCounts/run4'
-# renaming_file = 'result/run4/Project_report_DLBCL_Sequencing.csv'
-# output_file = 'result/run4/mRNA_DLBCL_run4.txt'
 #++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # 1.1  Loop over files and combine counts of sample into one matrix
 #-------------------------------------------------------------------------------
@@ -60,14 +57,19 @@ for (file in files){
 #-------------------------------------------------------------------------------
 ## Load renaming file
 naming_file = read.csv(renaming_file)
-if (strsplit(input_dir, '/')[[1]][2] == 'run3'){
-## Remove whitespace and \n (newline) in ids
-naming_file$GS_ID = gsub('[[:space:]]', '',naming_file$GS_ID)
-naming_file$Customer_ID = gsub('[[:space:]]', '', naming_file$Customer_ID)
-## Rename count matrix cols
-colnames(count_matrix)[7:ncol(count_matrix)] = sapply(strsplit(colnames(count_matrix)[7:ncol(count_matrix)],'_'), '[',2)
-colnames(count_matrix)[7:ncol(count_matrix)] = naming_file$Customer_ID[match(colnames(count_matrix)[7:ncol(count_matrix)], naming_file$GS_ID)]
-} else if (strsplit(input_dir, '/')[[1]][2] == 'run4'){
+run = strsplit(input_dir, '/')[[1]][2]
+if (run == 'run1' | run == 'run2'){
+  ## Rename count matrix cols
+  colnames(count_matrix)[7:ncol(count_matrix)] = sapply(strsplit(colnames(count_matrix)[7:ncol(count_matrix)],'_'), '[',1)
+  colnames(count_matrix)[7:ncol(count_matrix)] = naming_file$Customer_ID[match(colnames(count_matrix)[7:ncol(count_matrix)], naming_file$GS_ID)]
+}else if (run == 'run3'){
+  ## Remove whitespace and \n (newline) in ids
+  naming_file$GS_ID = gsub('[[:space:]]', '',naming_file$GS_ID)
+  naming_file$Customer_ID = gsub('[[:space:]]', '', naming_file$Customer_ID)
+  ## Rename count matrix cols
+  colnames(count_matrix)[7:ncol(count_matrix)] = sapply(strsplit(colnames(count_matrix)[7:ncol(count_matrix)],'_'), '[',1)
+  colnames(count_matrix)[7:ncol(count_matrix)] = naming_file$Customer_ID[match(colnames(count_matrix)[7:ncol(count_matrix)], naming_file$GS_ID)]
+  }else if (run == 'run4'){
   ## Change . in naming file to -
   naming_file$sample_id = gsub('[.]', '-', naming_file$sample_id)
   

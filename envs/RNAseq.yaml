@@ -90,6 +90,7 @@ dependencies:
   - h2=4.4.0=pyhcf101f3_0
   - harfbuzz=14.2.1=ha770c72_1
   - hpack=4.2.0=pyhd8ed1ab_0
+  - htslib=1.24=ha79157c_0
   - httplib2=0.32.0=pyhcf101f3_0
   - humanfriendly=10.0=pyh707e725_8
   - humanize=4.16.0=pyhd8ed1ab_0
@@ -258,6 +259,7 @@ dependencies:
   - rpds-py=2026.6.3=py312h192e038_0
   - rsa=4.9.1=pyhd8ed1ab_0
   - s3transfer=0.19.2=pyhd8ed1ab_0
+  - samtools=1.24=h9dcdb79_1
   - scipy=1.18.0=py312h54fa4ab_0
   - setuptools=81.0.0=pyh332efcf_0
   - setuptools-scm=10.2.1=pyhcf101f3_0

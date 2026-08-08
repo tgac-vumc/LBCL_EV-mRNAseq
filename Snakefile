@@ -26,7 +26,7 @@ def get_star_reads_r2(wildcards):
     ]
 
 THREADS = 20 # set number of threads to use
-run = 'run3'
+run = 'run4'
 
 ## Get sample IDs
 # sample_id -> lane -> prefix
@@ -36,12 +36,19 @@ for f in os.listdir("data/" + run):
     continue
   basename = f[:-len("_R1.fastq.gz")]
   parts = basename.split("_")
-  # Example:
-  # HVFTHDSX7_105923-001-050_AGTTATGC-AAGTAATC_L002
-  prefix = parts[0]
-  sample = "_".join(parts[1:3])
-  lane = parts[-1]
-  samples[sample][lane] = basename
+  if run == 'run4':
+    # Example:
+    # ERG-851_S422_L007_R1.fastq
+    sample = parts[0]
+    lane = parts[1]
+    samples[sample][lane] = basename
+  else:
+    # Example:
+    # HVFTHDSX7_105923-001-050_AGTTATGC-AAGTAATC_L002
+    prefix = parts[0]
+    sample = "_".join(parts[1:3])
+    lane = parts[-1]
+    samples[sample][lane] = basename
 
 sample_ids = sorted(samples.keys())
 
