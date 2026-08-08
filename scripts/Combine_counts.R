@@ -70,13 +70,11 @@ if (run == 'run1' | run == 'run2'){
   colnames(count_matrix)[7:ncol(count_matrix)] = sapply(strsplit(colnames(count_matrix)[7:ncol(count_matrix)],'_'), '[',1)
   colnames(count_matrix)[7:ncol(count_matrix)] = naming_file$Customer_ID[match(colnames(count_matrix)[7:ncol(count_matrix)], naming_file$GS_ID)]
   }else if (run == 'run4'){
-  ## Change . in naming file to -
-  naming_file$sample_id = gsub('[.]', '-', naming_file$sample_id)
-  
   ## Change naming of count matrix to match naming file
   colnames(count_matrix)[7:ncol(count_matrix)] = sapply(strsplit(colnames(count_matrix)[7:ncol(count_matrix)],'_'), '[',1)
+  colnames(count_matrix)[7:ncol(count_matrix)] = gsub('-', '.', colnames(count_matrix)[7:ncol(count_matrix)])
+  
 }
-
 
 #++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # 2.0 Write data to output_file
